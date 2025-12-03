@@ -1,0 +1,276 @@
+//CUERPO DEL HTML
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #1f1a21;
+    width: 100vw; 
+    overflow-x: hidden;
+}
+header {
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    z-index: 1000;
+    background-color: #282828; 
+    display: flex;
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 10px 20px; 
+
+      
+        .header-img img{
+            width: 4rem;
+            align-content: center;
+        }
+        .header-img h1{
+            color: #fdfdfd;
+        }
+
+        
+        .fondo-banner{
+            position: relative;
+        }
+        .informacion-banner{
+            width: 50%;
+            margin: 20px;
+            padding-bottom: 20px;
+            padding: 200px;
+            color: #fdfdfd;
+            display: flex;
+            align-items: center;
+          flex-direction: column;   
+        }
+}
+
+.imagen-pelicula {
+    width: 50%;
+  background-size: cover; 
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+}
+.imagen-pelicula img{
+    width: 80%;
+}
+.banner{
+
+    display: flex;
+     position: relative;
+    flex-direction: row;
+    align-items: center;
+    flex: 1;
+}
+
+.nombre-pelicula{
+    @extend %nombrePelicula;
+ 
+}
+
+.divRecomendaciones{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 100px;
+    padding: 10px;
+    color: white;
+  text-align: center;
+  font-size: 1.5rem;
+   
+}
+.search-input{
+ margin: 100px;
+}
+.recomendaciones{
+    background-color: #78279c;
+     padding: 5px;
+     margin-bottom: 30px;
+    color: white;
+  text-align: center;
+  font-size: 1.5rem;
+}
+.recomendacionesContenedor img{
+    width: 50%;
+}
+.peliculasRecomendadasItem img{
+    width: 100%;
+}
+.recomendacionesContenedor, .peliculasRecomendadas {
+
+  border: 1px solid #ccc;
+  padding: 20px;
+  border-radius: 8px;
+ 
+  text-align: center;
+   display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto 90px;
+    padding: 20px;
+}
+
+.contenedorRecomendacionesPeliculas ,.peliculasRecomendadasItem{
+  border: 1px solid #ccc;
+ aspect-ratio: 2/3; 
+  position: relative; 
+  overflow: hidden; 
+  border: 1px solid #3d3d3d; 
+  border-radius: 8px; 
+  background-color: #2b2b2b; 
+  width: 100%; 
+}
+.contenedorRecomendacionesPeliculas img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block; 
+
+}
+.info-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 15px; 
+  background-color: rgba(0, 0, 0, 0.7); 
+  color: white; 
+  text-align: center; 
+  z-index: 1; 
+}
+.info-overlay .puntuacion-ano {
+  display: flex;
+  justify-content: center; 
+  gap: 10px; 
+  margin-bottom: 5px;
+  font-size: 0.9em;
+  color: #a0a0a0;
+}
+
+.info-overlay .titulo-pelicula {
+  font-size: 1.1em;
+  font-weight: bold;
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+.info-overlay .boton-ver-mas {
+  display: inline-block; 
+  padding: 8px 15px;
+  background-color: #78279c; 
+  color: white;
+  border: none;
+  border-radius: 20px; 
+  cursor: pointer;
+  font-size: 0.85em;
+  transition: background-color 0.3s ease;
+}
+.puntuacion-ano img{
+    width: 50px;
+    margin: 5px;
+    padding: 90px;
+}
+.info-overlay .boton-ver-mas:hover {
+  background-color: #8d48aa;
+}
+.contenedorRecomendacionesPeliculas:hover{
+    transform: scale(1.05); 
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5); 
+  z-index: 10;
+}
+.puntuacion-ano .fa-star {
+  color: gold; 
+  margin-right: 5px; 
+  font-size: 0.9em; 
+}
+
+.buscar-pelicula{
+  border: #78279c;
+  border-style: solid;
+  border-radius: 23px;
+  margin: 15px ;
+  width: 50%;
+  text-align: center;
+  @extend %textoBuscador;
+  background-color: #282828;
+}
+.detalleRecomendacionesContenedor{
+  margin-top: 150px;
+  padding-left: 50px;
+    display: flex; 
+    align-items: flex-start;
+    flex-direction: row;
+    gap: 20px; 
+    max-width: 1200px;
+   
+}
+.detalleRecomendacionesContenedor img{
+  max-width: 45%;
+    height: auto;
+    display: block;
+
+}
+.contenedorDetallesRecomendacionesPeliculas{
+display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  color: white;
+}
+.movie-info-container {
+    flex-grow: 1; 
+    padding-top: 0; 
+}
+
+.title-year h2 {
+    font-size: 2em;
+    font-weight: normal;
+    margin: 0 0 5px 0;
+    color: #fdfdfd;
+    font-size: 2.1rem;
+}
+
+.title-year .year {
+    font-size: 0.7em; 
+     color: #888;
+}
+
+.details {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+    font-size: 0.9em;
+    color: #555;
+}
+
+.description {
+    margin-top: 15px;
+    margin-bottom: 20px;
+    color: #ffffffae;
+    font-size: 1.3rem;
+}
+
+.movie-info-container {
+    margin: 3px 0; 
+    font-size: 0.9em;
+    color: #555;
+}
+
+.button-buscar{
+  @extend .button-buscar:hover;
+   @extend %textoBuscador;
+}
+
+.button-buscar:hover{
+  background-color: #8d48aa;
+  cursor: pointer;
+ 
+}
+
+.no-encontrado {
+  background-color: #fdfdfd ;
+}

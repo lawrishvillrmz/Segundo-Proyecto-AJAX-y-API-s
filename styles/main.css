@@ -1,0 +1,370 @@
+@charset "UTF-8";
+.nombre-pelicula {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-style: normal;
+}
+
+.button-buscar, .buscar-pelicula, .buscar-serie {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 1rem;
+  color: #ffffff;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #1f1a21;
+  /* Asegura que el ancho no exceda el viewport */
+  width: 100vw;
+  /* Si aún ves scroll, esta es la solución más rápida pero drástica */
+  overflow-x: hidden;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: #282828;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+}
+
+.peliculas-series {
+  display: inline-block;
+  padding: 10px 20px;
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: border-radius 0.3s ease, background-color 0.3s ease;
+}
+
+.peliculas-series:hover {
+  border-radius: 50px;
+  background-color: #78279c;
+}
+
+a {
+  text-decoration: none;
+}
+
+.header-ps {
+  width: 80%;
+  gap: 9rem;
+  display: flex;
+  justify-content: space-around;
+}
+
+.header-ps a {
+  color: #fdfdfd;
+  font-size: 1.5rem;
+  text-decoration: none;
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  align-content: center;
+}
+
+.header-img {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  align-content: center;
+  flex-direction: row;
+  gap: 0.2rem;
+}
+
+.header-img img {
+  width: 4rem;
+  align-content: center;
+}
+
+.header-img h1 {
+  color: #fdfdfd;
+}
+
+.fondo-banner {
+  position: relative;
+}
+
+.informacion-banner {
+  width: 50%;
+  margin: 20px;
+  padding-bottom: 20px;
+  padding: 200px;
+  color: #fdfdfd;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+
+.imagen-pelicula {
+  width: 50%;
+  background-size: cover; /* Escala la imagen para cubrir todo el fondo */
+  background-repeat: no-repeat; /* Evita que la imagen se repita */
+  background-position: center; /* Centra la imagen */
+  background-attachment: fixed; /* Fija la imagen al fondo al hacer scroll */
+}
+
+.imagen-pelicula img {
+  width: 80%;
+}
+
+.banner {
+  display: flex;
+  position: relative;
+  flex-direction: row;
+  align-items: center;
+  flex: 1;
+}
+
+.divRecomendaciones {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 3rem;
+  margin-top: 100px;
+  padding: 10px;
+  color: white;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.search-input {
+  margin: 100px;
+}
+
+.recomendaciones {
+  background-color: #78279c;
+  padding: 5px;
+  margin-bottom: 30px;
+  color: white;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.recomendacionesContenedor img {
+  width: 50%;
+}
+
+.peliculasRecomendadasItem img {
+  width: 100%;
+}
+
+.recomendacionesContenedor, .peliculasRecomendadas {
+  border: 1px solid #ccc;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto 90px;
+  padding: 20px;
+}
+
+.contenedorRecomendacionesPeliculas, .peliculasRecomendadasItem {
+  border: 1px solid #ccc;
+  aspect-ratio: 2/3; /* Mantiene la proporción de imagen de película (ejemplo) */
+  /* Habilita el posicionamiento absoluto para sus hijos */
+  position: relative;
+  /* Asegura que el contenido que se sale se oculte, especialmente el texto superpuesto */
+  overflow: hidden;
+  /* Mantén los estilos de borde y fondo de la tarjeta */
+  border: 1px solid #3d3d3d; /* O el color de tu borde */
+  border-radius: 8px; /* Si quieres bordes redondeados */
+  background-color: #2b2b2b; /* Fondo de la tarjeta */
+  /* Puedes fijar un ancho o dejar que Grid/Flexbox lo maneje */
+  width: 100%; /* Ajusta según tu layout de Grid/Flexbox */
+}
+
+.contenedorRecomendacionesPeliculas img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover; /* Asegura que la imagen cubra todo el espacio sin distorsionarse */
+  display: block; /* Elimina el espacio extra que algunas imágenes pueden tener */
+}
+
+.info-overlay {
+  position: absolute;
+  bottom: 0; /* Lo ancla a la parte inferior de la tarjeta */
+  left: 0;
+  width: 100%;
+  padding: 15px; /* Relleno alrededor del texto */
+  /* Fondo semitransparente para que la imagen se vea a través */
+  background-color: rgba(0, 0, 0, 0.7); /* Negro con 70% de opacidad */
+  color: white; /* Color del texto */
+  text-align: center; /* Centra el texto horizontalmente */
+  /* Asegura que esté por encima de la imagen */
+  z-index: 1;
+  /* Opcional: Transición para un efecto de aparición/desaparición al hover */
+  /* transition: background-color 0.3s ease, transform 0.3s ease; */
+}
+
+.info-overlay .puntuacion-ano {
+  display: flex; /* Para alinear puntuación y año horizontalmente */
+  justify-content: center; /* Centra horizontalmente */
+  gap: 10px; /* Espacio entre puntuación y año */
+  margin-bottom: 5px;
+  font-size: 0.9em;
+  color: #a0a0a0;
+}
+
+.info-overlay .titulo-pelicula {
+  font-size: 1.1em;
+  font-weight: bold;
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+.info-overlay .boton-ver-mas {
+  display: inline-block; /* Para que padding y ancho funcionen */
+  padding: 8px 15px;
+  background-color: #78279c; /* Color del botón */
+  color: white;
+  border: none;
+  border-radius: 20px; /* Borde "redondito" del botón */
+  cursor: pointer;
+  font-size: 0.85em;
+  transition: background-color 0.3s ease;
+}
+
+.puntuacion-ano img {
+  width: 50px;
+  margin: 5px;
+  padding: 90px;
+}
+
+.info-overlay .boton-ver-mas:hover {
+  background-color: #8d48aa;
+}
+
+.contenedorRecomendacionesPeliculas:hover {
+  transform: scale(1.05);
+  /* 3. Opcional: Levanta la tarjeta con una sombra para un efecto 3D */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+  z-index: 10; /* Asegura que la tarjeta escalada se muestre por encima de las vecinas */
+}
+
+.puntuacion-ano .fa-star {
+  color: gold; /* Color dorado para las estrellas */
+  margin-right: 5px; /* Espacio entre la estrella y el número */
+  font-size: 0.9em; /* Ajustar tamaño si es necesario */
+}
+
+.buscar-pelicula, .buscar-serie {
+  border: #78279c;
+  border-style: solid;
+  border-radius: 23px;
+  margin: 15px;
+  width: 50%;
+  text-align: center;
+  background-color: #282828;
+}
+
+.detalleRecomendacionesContenedor {
+  margin-top: 150px;
+  padding-left: 50px;
+  display: flex; /* Convierte los hijos en elementos flexibles (se ponen uno al lado del otro) */
+  align-items: flex-start; /* Alinea los elementos a la parte superior */
+  flex-direction: row;
+  /* Esta propiedad define el espacio entre la imagen y los detalles */
+  /* Ajusta el valor (ej. 15px, 20px) para acercar o alejar el texto de la imagen */
+  gap: 20px;
+  /* Estilos opcionales para el padding o ancho general */
+  max-width: 1200px;
+}
+
+.detalleRecomendacionesContenedor img {
+  max-width: 45%; /* Ajusta el ancho de tu imagen según tu diseño */
+  height: auto;
+  display: block;
+}
+
+.contenedorDetallesRecomendacionesPeliculas {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  color: white;
+}
+
+.movie-info-container {
+  flex-grow: 1; /* Permite que este contenedor ocupe el espacio restante en la fila */
+  padding-top: 0; /* Asegúrate de que no tenga padding superior extra */
+}
+
+/* A partir de aquí irían los estilos del título, rating, duración, etc. */
+.title-year h2 {
+  font-size: 2em;
+  font-weight: normal;
+  margin: 0 0 5px 0;
+  color: #fdfdfd;
+  font-size: 2.1rem;
+}
+
+.title-year .year {
+  font-size: 0.7em;
+  color: #888;
+}
+
+.details {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 5px;
+  margin-bottom: 10px;
+  font-size: 0.9em;
+  color: #555;
+}
+
+.description {
+  margin-top: 15px;
+  margin-bottom: 20px;
+  color: rgba(255, 255, 255, 0.6823529412);
+  font-size: 1.3rem;
+}
+
+/* Estilos para los datos de Director, etc. */
+.movie-info-container {
+  margin: 3px 0; /* Menos espacio entre las líneas de detalle */
+  font-size: 0.9em;
+  color: #555;
+}
+
+.button-buscar {
+  background-color: #78279c;
+  color: #fdfdfd;
+  font-size: 1.2rem;
+  padding: 1rem 3rem;
+  margin: 1rem;
+  border-radius: 2rem;
+  border-style: none;
+}
+
+.button-buscar:hover {
+  background-color: #8d48aa;
+  cursor: pointer;
+}
+
+.no-encontrado {
+  background-color: #fdfdfd;
+}
+
+.boton-buscar {
+  background-color: #78279c;
+  color: #fdfdfd;
+  font-size: 1.2rem;
+  padding: 1rem 3rem;
+  margin: 1rem;
+  border-radius: 2rem;
+  border-style: none;
+}/*# sourceMappingURL=main.css.map */

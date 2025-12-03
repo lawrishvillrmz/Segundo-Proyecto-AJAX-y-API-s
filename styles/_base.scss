@@ -1,0 +1,17 @@
+//funciones, variables
+$fontNombrePelicula:  "Poppins", sans-serif;
+
+%nombrePelicula{
+    font-family: $fontNombrePelicula;
+    font-weight: 600;
+    font-style: normal;
+}
+
+
+%textoBuscador{
+    font-family: $fontNombrePelicula;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 1rem;
+    color: #ffffff;
+}
